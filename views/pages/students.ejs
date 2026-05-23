@@ -1,0 +1,104 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <%- include('../partials/_page-header', { title: 'Students Management' }) %>
+
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <!-- Filters Section -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+      <!-- Search Input -->
+      <input
+        type="text"
+        id="name-search"
+        placeholder="Search by student name..."
+        class="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      />
+      <!-- Department Filter -->
+      <select id="dept-filter" class="p-2 border border-gray-300 rounded-lg">
+        <option value="">All Departments</option>
+        <% if (locals.filters && filters.departments) { %> <%
+        filters.departments.forEach(dept => { %>
+        <option value="<%= dept %>"><%= dept %></option>
+        <% }); %> <% } %>
+      </select>
+      <!-- Year Filter -->
+      <select id="year-filter" class="p-2 border border-gray-300 rounded-lg">
+        <option value="">All Years</option>
+        <% if (locals.filters && filters.years) { %> <%
+        filters.years.forEach(year => { %>
+        <option value="<%= year %>"><%= year %></option>
+        <% }); %> <% } %>
+      </select>
+      <!-- Bus Filter -->
+      <select id="bus-filter" class="p-2 border border-gray-300 rounded-lg">
+        <option value="">All Buses</option>
+        <% if (locals.filters && filters.buses) { %> <%
+        filters.buses.forEach(bus => { %>
+        <option value="<%= bus.bus_no %>"><%= bus.bus_no %></option>
+        <% }); %> <% } %>
+      </select>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left" id="students-table">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th class="p-3 text-sm font-semibold tracking-wide">ID</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Name</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Department</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Year</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Stop</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Bus No</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% students.forEach(student => { %>
+          <tr class="student-row hover:bg-gray-50">
+            <td class="p-3 text-sm text-gray-700"><%= student.student_id %></td>
+            <td class="p-3 text-sm text-gray-700 font-medium student-name">
+              <%= student.name %>
+            </td>
+            <td class="p-3 text-sm text-gray-700 student-dept">
+              <%= student.dept %>
+            </td>
+            <td class="p-3 text-sm text-gray-700 student-year">
+              <%= student.year %>
+            </td>
+            <td class="p-3 text-sm text-gray-700 student-stop">
+              <%= student.stop_name || 'N/A' %>
+            </td>
+            <td class="p-3 text-sm text-gray-700 student-bus">
+              <%= student.bus_no || 'N/A' %>
+            </td>
+            <td class="p-3 text-sm">
+              <div class="flex items-center gap-4">
+                <a
+                  href="/students/edit/<%= student.student_id %>"
+                  class="text-blue-500 hover:underline text-xs font-semibold"
+                  >Edit</a
+                >
+                <form
+                  action="/students/delete/<%= student.student_id %>"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this student?');"
+                >
+                  <button
+                    type="submit"
+                    class="text-red-500 hover:underline text-xs font-semibold"
+                  >
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

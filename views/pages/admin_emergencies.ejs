@@ -1,0 +1,85 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <h2 class="text-3xl font-bold text-gray-800 mb-6">
+    Driver Emergency Reports
+  </h2>
+
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left" id="data-table">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th class="p-3 text-sm font-semibold tracking-wide">Date</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Driver Name</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Bus No</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Report</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Status</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% if(emergencies && emergencies.length > 0) { %> <%
+          emergencies.forEach(emergency => { %>
+          <tr class="hover:bg-gray-50">
+            <td class="p-3 text-sm text-gray-700 whitespace-nowrap">
+              <%= new Date(emergency.created_at).toLocaleString() %>
+            </td>
+            <td class="p-3 text-sm text-gray-700 font-medium">
+              <%= emergency.driver_name %>
+            </td>
+            <td class="p-3 text-sm text-gray-700"><%= emergency.bus_no %></td>
+            <td class="p-3 text-sm text-gray-600">
+              <%= emergency.emergency_message %>
+            </td>
+            <td class="p-3 text-sm">
+              <span
+                class="px-2 py-1 font-semibold leading-tight rounded-full text-xs <%= emergency.status === 'Resolved' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>"
+              >
+                <%= emergency.status %>
+              </span>
+            </td>
+            <td class="p-3 text-sm">
+              <div class="flex items-center gap-4">
+                <% if (emergency.status !== 'Resolved') { %>
+                <form
+                  action="/admin/emergencies/resolve/<%= emergency.emergency_id %>"
+                  method="POST"
+                >
+                  <button
+                    type="submit"
+                    class="text-green-600 hover:underline text-xs font-semibold"
+                  >
+                    Mark as Resolved
+                  </button>
+                </form>
+                <% } %>
+                <form
+                  action="/admin/emergencies/delete/<%= emergency.emergency_id %>"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this report?');"
+                >
+                  <button
+                    type="submit"
+                    class="text-red-500 hover:underline text-xs font-semibold"
+                  >
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }) %> <% } else { %>
+          <tr>
+            <td colspan="6" class="p-3 text-center text-gray-500">
+              No emergency reports have been submitted.
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

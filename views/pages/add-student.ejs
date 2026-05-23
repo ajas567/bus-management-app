@@ -1,0 +1,172 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <h2 class="text-3xl font-bold text-gray-800 mb-6">Add New Student</h2>
+
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <form action="/students/add" method="POST">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Name -->
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700"
+            >Full Name</label
+          >
+          <input
+            type="text"
+            name="name"
+            id="name"
+            required
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- Department -->
+        <div>
+          <label for="dept" class="block text-sm font-medium text-gray-700"
+            >Department</label
+          >
+          <input
+            type="text"
+            name="dept"
+            id="dept"
+            required
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- Year -->
+        <div>
+          <label for="year" class="block text-sm font-medium text-gray-700"
+            >Year</label
+          >
+          <input
+            type="number"
+            name="year"
+            id="year"
+            required
+            min="1"
+            max="4"
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- Contact No -->
+        <div>
+          <label
+            for="contact_no"
+            class="block text-sm font-medium text-gray-700"
+            >Contact Number</label
+          >
+          <input
+            type="text"
+            name="contact_no"
+            id="contact_no"
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- Route -->
+        <div>
+          <label for="route_id" class="block text-sm font-medium text-gray-700"
+            >Route</label
+          >
+          <select
+            name="route_id"
+            id="route_id"
+            required
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          >
+            <option value="">-- Select a Route --</option>
+            <% if (locals.routes) { %> <% routes.forEach(route => { %>
+            <option value="<%= route.route_id %>">
+              <%= route.start_point %> to <%= route.end_point %>
+            </option>
+            <% }); %> <% } %>
+          </select>
+        </div>
+        <!-- Stop -->
+        <div>
+          <label for="stop_id" class="block text-sm font-medium text-gray-700"
+            >Stop</label
+          >
+          <select
+            name="stop_id"
+            id="stop_id"
+            required
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            disabled
+          >
+            <option value="">-- Select a route first --</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-4">
+        <a
+          href="/students"
+          class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 font-medium"
+          >Cancel</a
+        >
+        <button
+          type="submit"
+          class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium"
+        >
+          Add Student
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- JavaScript to dynamically load stops -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const routeSelect = document.getElementById("route_id");
+    const stopSelect = document.getElementById("stop_id");
+
+    routeSelect.addEventListener("change", async function () {
+      const routeId = this.value;
+
+      // Reset and disable the stops dropdown
+      stopSelect.innerHTML = '<option value="">Loading stops...</option>';
+      stopSelect.disabled = true;
+
+      if (!routeId) {
+        stopSelect.innerHTML =
+          '<option value="">-- Select a route first --</option>';
+        return;
+      }
+
+      try {
+        // Fetch stops from the API
+        const response = await fetch(`/api/stops/${routeId}`);
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+
+        const stops = await response.json();
+
+        // Clear the dropdown and enable it
+        stopSelect.innerHTML = '<option value="">-- Select a Stop --</option>';
+        stopSelect.disabled = false;
+
+        // Populate with new stops
+        if (stops.length > 0) {
+          stops.forEach((stop) => {
+            const option = document.createElement("option");
+            option.value = stop.stop_id;
+            option.textContent = stop.stop_name;
+            stopSelect.appendChild(option);
+          });
+        } else {
+          stopSelect.innerHTML =
+            '<option value="">-- No stops found for this route --</option>';
+          stopSelect.disabled = true;
+        }
+      } catch (error) {
+        console.error("Error fetching stops:", error);
+        stopSelect.innerHTML =
+          '<option value="">-- Could not load stops --</option>';
+        stopSelect.disabled = true;
+      }
+    });
+  });
+</script>
+
+<%- include('../partials/footer') %>

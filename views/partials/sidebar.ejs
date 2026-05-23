@@ -1,0 +1,113 @@
+<!-- Sidebar Navigation -->
+<aside
+  class="w-64 flex-shrink-0 bg-slate-800 text-slate-300 flex flex-col justify-between"
+>
+  <div>
+    <div
+      class="h-16 flex items-center justify-center px-4 border-b border-slate-700"
+    >
+      <h1 class="text-lg font-bold tracking-wider uppercase text-white">
+        Menu
+      </h1>
+    </div>
+    <nav class="flex-1 px-4 py-4 space-y-2">
+      <% if (locals.user && user.role === 'admin') { %>
+      <!-- Admin Links -->
+      <a
+        href="/admin/dashboard"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= (path === '/admin/dashboard' || path === '/') ? 'active' : '' %>"
+      >
+        <i data-lucide="layout-dashboard" class="h-5 w-5 mr-3"></i>
+        Dashboard
+      </a>
+      <a
+        href="/students"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/students') ? 'active' : '' %>"
+      >
+        <i data-lucide="users" class="h-5 w-5 mr-3"></i>
+        Students
+      </a>
+      <a
+        href="/buses"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/buses') ? 'active' : '' %>"
+      >
+        <i data-lucide="bus" class="h-5 w-5 mr-3"></i>
+        Buses
+      </a>
+      <a
+        href="/routes"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/routes') ? 'active' : '' %>"
+      >
+        <i data-lucide="map" class="h-5 w-5 mr-3"></i>
+        Bus Routes
+      </a>
+      <a
+        href="/drivers"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/drivers') ? 'active' : '' %>"
+      >
+        <i data-lucide="steering-wheel" class="h-5 w-5 mr-3"></i>
+        Drivers
+      </a>
+      <a
+        href="/payments"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/payments') ? 'active' : '' %>"
+      >
+        <i data-lucide="credit-card" class="h-5 w-5 mr-3"></i>
+        Payments
+      </a>
+      <a
+        href="/archives"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/archives') ? 'active' : '' %>"
+      >
+        <i data-lucide="archive" class="h-5 w-5 mr-3"></i>
+        Payment Archives
+      </a>
+      <a
+        href="/admin/complaints"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/admin/complaints') ? 'active' : '' %>"
+      >
+        <i data-lucide="shield-alert" class="h-5 w-5 mr-3"></i>
+        Complaints
+      </a>
+      <a
+        href="/admin/emergencies"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 <%= path.startsWith('/admin/emergencies') ? 'active' : '' %>"
+      >
+        <i data-lucide="siren" class="h-5 w-5 mr-3"></i>
+        Emergencies
+      </a>
+      <% } else if (locals.user && user.role === 'student') { %>
+      <!-- Student Links -->
+      <a
+        href="/student/dashboard"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 active"
+      >
+        <i data-lucide="user-circle-2" class="h-5 w-5 mr-3"></i>
+        My Dashboard
+      </a>
+      <% } else if (locals.user && user.role === 'driver') { %>
+      <!-- Driver Links -->
+      <a
+        href="/driver/dashboard"
+        class="nav-link flex items-center px-4 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors duration-200 active"
+      >
+        <i data-lucide="user-circle-2" class="h-5 w-5 mr-3"></i>
+        My Dashboard
+      </a>
+      <% } %>
+    </nav>
+  </div>
+
+  <% if (locals.user) { %>
+  <!-- Logout Button -->
+  <div class="px-4 py-4 border-t border-slate-700">
+    <a
+      href="/logout"
+      class="flex items-center w-full px-4 py-2.5 text-sm font-medium rounded-lg text-red-400 hover:bg-red-900 hover:text-white transition-colors duration-200"
+    >
+      <i data-lucide="log-out" class="h-5 w-5 mr-3"></i>
+      Logout
+    </a>
+  </div>
+  <% } %>
+</aside>

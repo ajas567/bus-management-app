@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9; /* slate-100 */
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8; /* slate-400 */
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b; /* slate-500 */
+}
+
+/* Active sidebar link style to match the image */
+.nav-link.active {
+  background-color: #475569; /* slate-600 */
+  color: white;
+  position: relative; /* Needed for the ::before pseudo-element */
+}
+
+/* Yellow indicator bar for the active link, as seen in the image */
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%; /* Position it nicely in the middle */
+  height: 70%;
+  width: 4px;
+  background-color: #f59e0b; /* amber-500 */
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}

@@ -1,0 +1,78 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <%- include('../partials/_page-header', { title: 'Routes Management' }) %>
+
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <!-- Search Input -->
+    <input
+      type="text"
+      id="data-search"
+      placeholder="Search by start point..."
+      class="w-full md:w-1/3 p-2 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+    />
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left" id="data-table">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th class="p-3 text-sm font-semibold tracking-wide">Route ID</th>
+            <th
+              class="p-3 text-sm font-semibold tracking-wide"
+              data-search-column
+            >
+              Start Point
+            </th>
+            <th class="p-3 text-sm font-semibold tracking-wide">End Point</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Stops</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Timing</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% routes.forEach(route => { %>
+          <tr class="hover:bg-gray-50">
+            <td class="p-3 text-sm text-gray-700"><%= route.route_id %></td>
+            <td class="p-3 text-sm text-gray-700 font-medium">
+              <%= route.start_point %>
+            </td>
+            <td class="p-3 text-sm text-gray-700 font-medium">
+              <%= route.end_point %>
+            </td>
+            <td class="p-3 text-sm text-gray-700">
+              <% if (route.stops && route.stops.length > 0) { %> <%=
+              route.stops.map(s => s.stop_name).join(', ') %> <% } else { %> N/A
+              <% } %>
+            </td>
+            <td class="p-3 text-sm text-gray-700"><%= route.timing %></td>
+            <td class="p-3 text-sm">
+              <div class="flex items-center gap-4">
+                <a
+                  href="/routes/edit/<%= route.route_id %>"
+                  class="text-blue-500 hover:underline text-xs font-semibold"
+                  >Edit</a
+                >
+                <form
+                  action="/routes/delete/<%= route.route_id %>"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this route? This will unassign all students and buses from it.');"
+                >
+                  <button
+                    type="submit"
+                    class="text-red-500 hover:underline text-xs font-semibold"
+                  >
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

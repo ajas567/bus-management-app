@@ -1,0 +1,71 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <%- include('../partials/_page-header', { title: 'Buses Management' }) %>
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <input
+      type="text"
+      id="data-search"
+      placeholder="Search by bus number..."
+      class="w-full md:w-1/3 p-2 border border-gray-300 rounded-lg mb-4"
+    />
+    <div class="overflow-x-auto">
+      <table class="w-full text-left" id="data-table">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th
+              class="p-3 text-sm font-semibold tracking-wide"
+              data-search-column
+            >
+              Bus No
+            </th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Capacity</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Driver Name</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Route</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% buses.forEach(bus => { %>
+          <tr class="hover:bg-gray-50">
+            <td class="p-3 text-sm text-gray-700 font-medium">
+              <%= bus.bus_no %>
+            </td>
+            <td class="p-3 text-sm text-gray-700"><%= bus.capacity %></td>
+            <td class="p-3 text-sm text-gray-700">
+              <%= bus.driver_name || 'N/A' %>
+            </td>
+            <td class="p-3 text-sm text-gray-700">
+              <%= bus.start_point ? `${bus.start_point} to ${bus.end_point}` :
+              'N/A' %>
+            </td>
+            <td class="p-3 text-sm">
+              <div class="flex items-center gap-4">
+                <a
+                  href="/buses/edit/<%= bus.bus_id %>"
+                  class="text-blue-500 hover:underline text-xs font-semibold"
+                  >Edit</a
+                >
+                <form
+                  action="/buses/delete/<%= bus.bus_id %>"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this bus?');"
+                >
+                  <button
+                    type="submit"
+                    class="text-red-500 hover:underline text-xs font-semibold"
+                  >
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

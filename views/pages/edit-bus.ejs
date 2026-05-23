@@ -1,0 +1,91 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <h2 class="text-3xl font-bold text-gray-800 mb-6">Edit Bus Details</h2>
+
+  <!-- Error Message Display -->
+  <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6 shadow-md" role="alert">
+      <strong class="font-bold">Operation Failed:</strong>
+      <span class="block sm:inline"><%= errorMessage %></span>
+    </div>
+  <% } %>
+
+  <div class="bg-white p-8 rounded-xl shadow-md">
+    <form action="/buses/edit/<%= bus.bus_id %>" method="POST">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Bus Number -->
+        <div>
+          <label for="bus_no" class="block text-sm font-medium text-gray-700 mb-1">Bus Number</label>
+          <input
+            type="text"
+            id="bus_no"
+            name="bus_no"
+            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            required
+            value="<%= bus.bus_no %>"
+          />
+        </div>
+
+        <!-- Capacity -->
+        <div>
+          <label for="capacity" class="block text-sm font-medium text-gray-700 mb-1">Capacity</label>
+          <input
+            type="number"
+            id="capacity"
+            name="capacity"
+            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            required
+            value="<%= bus.capacity %>"
+          />
+        </div>
+
+        <!-- Driver -->
+        <div>
+          <label for="driver_id" class="block text-sm font-medium text-gray-700 mb-1">Assign Driver</label>
+          <select
+            id="driver_id"
+            name="driver_id"
+            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          >
+            <option value="">None</option>
+            <% drivers.forEach(driver => { %>
+              <option value="<%= driver.driver_id %>" <%= bus.driver_id == driver.driver_id ? 'selected' : '' %>>
+                <%= driver.name %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+
+        <!-- Route -->
+        <div>
+          <label for="route_id" class="block text-sm font-medium text-gray-700 mb-1">Assign Route</label>
+          <select
+            id="route_id"
+            name="route_id"
+            class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            required
+          >
+            <option value="">Select a Route</option>
+            <% routes.forEach(route => { %>
+              <option value="<%= route.route_id %>" <%= bus.route_id == route.route_id ? 'selected' : '' %>>
+                <%= route.start_point %> to <%= route.end_point %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+
+      <!-- Form Buttons -->
+      <div class="mt-8 flex justify-end gap-4">
+        <a href="/buses" class="px-6 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 font-semibold">Cancel</a>
+        <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold">
+          Update Bus
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

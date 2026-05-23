@@ -1,0 +1,66 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <%- include('../partials/_page-header', { title: 'Drivers Management' }) %>
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <input
+      type="text"
+      id="data-search"
+      placeholder="Search by driver name..."
+      class="w-full md:w-1/3 p-2 border border-gray-300 rounded-lg mb-4"
+    />
+    <div class="overflow-x-auto">
+      <table class="w-full text-left" id="data-table">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th class="p-3 text-sm font-semibold tracking-wide">Driver ID</th>
+            <th
+              class="p-3 text-sm font-semibold tracking-wide"
+              data-search-column
+            >
+              Name
+            </th>
+            <th class="p-3 text-sm font-semibold tracking-wide">License No</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Phone</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% drivers.forEach(driver => { %>
+          <tr class="hover:bg-gray-50">
+            <td class="p-3 text-sm text-gray-700"><%= driver.driver_id %></td>
+            <td class="p-3 text-sm text-gray-700 font-medium">
+              <%= driver.name %>
+            </td>
+            <td class="p-3 text-sm text-gray-700"><%= driver.license_no %></td>
+            <td class="p-3 text-sm text-gray-700"><%= driver.phone %></td>
+            <td class="p-3 text-sm">
+              <div class="flex items-center gap-4">
+                <a
+                  href="/drivers/edit/<%= driver.driver_id %>"
+                  class="text-blue-500 hover:underline text-xs font-semibold"
+                  >Edit</a
+                >
+                <form
+                  action="/drivers/delete/<%= driver.driver_id %>"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this driver?');"
+                >
+                  <button
+                    type="submit"
+                    class="text-red-500 hover:underline text-xs font-semibold"
+                  >
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

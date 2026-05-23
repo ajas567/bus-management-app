@@ -1,0 +1,27 @@
+<div class="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+  <h2 class="text-3xl font-bold text-gray-800"><%= title %></h2>
+  <div class="flex gap-2">
+    <% if (locals.showArchive) { %>
+      <form action="/payments/archive" method="POST" onsubmit="return confirm('Are you sure you want to archive all payments for this semester? This action cannot be undone.');">
+        <button 
+          type="submit" 
+          id="archive-btn"
+          title="<%= locals.archiveTitle || '' %>"
+          class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg text-white <%= locals.archiveDisabled ? 'bg-gray-400 cursor-not-allowed' : 'bg-orange-500 hover:bg-orange-600' %>"
+          <%- locals.archiveDisabled ? 'disabled' : '' %>
+        >
+          <i data-lucide="archive" class="h-4 w-4"></i>
+          Archive Semester
+        </button>
+      </form>
+    <% } %>
+    <button id="add-new-btn" class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+      <i data-lucide="plus" class="h-4 w-4"></i>
+      Add New
+    </button>
+    <button id="print-btn" class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg bg-gray-600 text-white hover:bg-gray-700">
+      <i data-lucide="printer" class="h-4 w-4"></i>
+      Print
+    </button>
+  </div>
+</div>

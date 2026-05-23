@@ -1,0 +1,97 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <h2 class="text-3xl font-bold text-gray-800 mb-6">Add New Route</h2>
+
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <form action="/routes/add" method="POST">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Start Point -->
+        <div>
+          <label
+            for="start_point"
+            class="block text-sm font-medium text-gray-700"
+            >Start Point</label
+          >
+          <input
+            type="text"
+            name="start_point"
+            id="start_point"
+            required
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- End Point -->
+        <div>
+          <label for="end_point" class="block text-sm font-medium text-gray-700"
+            >End Point</label
+          >
+          <input
+            type="text"
+            name="end_point"
+            id="end_point"
+            required
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- Timing -->
+        <div>
+          <label for="timing" class="block text-sm font-medium text-gray-700"
+            >Timing (e.g., 8:00 AM)</label
+          >
+          <input
+            type="text"
+            name="timing"
+            id="timing"
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- Distance -->
+        <div>
+          <label for="distance" class="block text-sm font-medium text-gray-700"
+            >Distance (in km)</label
+          >
+          <input
+            type="number"
+            step="0.1"
+            name="distance"
+            id="distance"
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          />
+        </div>
+        <!-- Stops -->
+        <div class="md:col-span-2">
+          <label for="stops" class="block text-sm font-medium text-gray-700"
+            >Stops (comma-separated)</label
+          >
+          <textarea
+            name="stops"
+            id="stops"
+            rows="4"
+            class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            placeholder="e.g., Stop A, Stop B, Stop C"
+          ></textarea>
+          <p class="text-xs text-gray-500 mt-1">
+            Enter each stop name separated by a comma.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-4">
+        <a
+          href="/routes"
+          class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 font-medium"
+          >Cancel</a
+        >
+        <button
+          type="submit"
+          class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium"
+        >
+          Add Route
+        </button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

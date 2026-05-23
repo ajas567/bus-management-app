@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Admin Account</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 flex items-center justify-center h-screen">
+    <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-lg shadow-md">
+      <h2 class="text-2xl font-bold text-center text-gray-800">
+        Initial Admin Setup
+      </h2>
+
+      <% if (locals.errorMessage) { %>
+      <div class="p-3 text-sm text-red-700 bg-red-100 rounded-lg" role="alert">
+        <%= errorMessage %>
+      </div>
+      <% } %>
+
+      <p class="text-sm text-center text-gray-600">
+        Create the first administrator account. This page can only be used once.
+      </p>
+
+      <form action="/register-admin" method="POST" class="space-y-6">
+        <div>
+          <label for="username" class="text-sm font-medium text-gray-700"
+            >Admin Username</label
+          >
+          <input
+            id="username"
+            name="username"
+            type="text"
+            required
+            class="w-full px-3 py-2 mt-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <label for="password" class="text-sm font-medium text-gray-700"
+            >Admin Password</label
+          >
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            class="w-full px-3 py-2 mt-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <button
+            type="submit"
+            class="w-full px-4 py-2 font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+          >
+            Create Admin Account
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

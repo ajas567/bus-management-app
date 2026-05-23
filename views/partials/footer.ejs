@@ -1,0 +1,25 @@
+      </div> <!-- Closes .flex.flex-1.overflow-hidden -->
+    </div> <!-- Closes .flex.flex-col.h-screen -->
+
+    <!-- Lucide Icons Initialization -->
+    <script>
+      // This function will attempt to initialize the icons.
+      // If the 'lucide' library isn't loaded yet, it will wait and try again.
+      // This is a robust way to handle potential script loading delays.
+      function initLucideIcons() {
+        if (typeof lucide !== 'undefined') {
+          // If lucide is available, create the icons.
+          lucide.createIcons();
+        } else {
+          // If not, wait 100 milliseconds and try again.
+          setTimeout(initLucideIcons, 100);
+        }
+      }
+      // Start the initialization process.
+      initLucideIcons();
+    </script>
+    <!-- Client-side JavaScript for interactivity -->
+    <script src="/js/main.js"></script>
+  </body>
+</html>
+

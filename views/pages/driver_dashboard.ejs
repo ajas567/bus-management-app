@@ -1,0 +1,81 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <h2 class="text-3xl font-bold text-gray-800 mb-6">Driver Dashboard</h2>
+
+  <!-- Assigned Bus Details -->
+  <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+    <h3 class="text-xl font-bold text-gray-800 mb-4">My Bus Assignment</h3>
+    <% if (bus) { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
+      <p><strong>Bus No:</strong> <%= bus.bus_no %></p>
+      <p><strong>Capacity:</strong> <%= bus.capacity %></p>
+      <p class="md:col-span-2">
+        <strong>Route:</strong> <%= bus.start_point %> to <%= bus.end_point %>
+      </p>
+    </div>
+    <% } else { %>
+    <p class="text-gray-500">You are not currently assigned to a bus.</p>
+    <% } %>
+  </div>
+
+  <!-- Student List for the Assigned Bus -->
+  <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+    <h3 class="text-xl font-bold text-gray-800 mb-4">Student List</h3>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th class="p-3 text-sm font-semibold tracking-wide">Name</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Department</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Year</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Stop</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Contact No</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% if(students && students.length > 0) { %> <%
+          students.forEach(student => { %>
+          <tr>
+            <td class="p-3 text-sm text-gray-700 font-medium">
+              <%= student.name %>
+            </td>
+            <td class="p-3 text-sm text-gray-700"><%= student.dept %></td>
+            <td class="p-3 text-sm text-gray-700"><%= student.year %></td>
+            <td class="p-3 text-sm text-gray-700"><%= student.stop_name %></td>
+            <td class="p-3 text-sm text-gray-700"><%= student.contact_no %></td>
+          </tr>
+          <% }) %> <% } else { %>
+          <tr>
+            <td colspan="5" class="p-3 text-center text-gray-500">
+              No students are assigned to your bus.
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Emergency Reporting -->
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <h3 class="text-xl font-bold text-gray-800 mb-4">Report an Emergency</h3>
+    <form action="/driver/emergency" method="POST">
+      <textarea
+        name="emergency_message"
+        rows="4"
+        required
+        class="w-full p-2 border rounded-lg"
+        placeholder="Describe the emergency (e.g., breakdown, accident, etc.)..."
+      ></textarea>
+      <button
+        type="submit"
+        class="mt-4 bg-red-600 text-white px-4 py-2 rounded-lg"
+      >
+        Submit Emergency Report
+      </button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

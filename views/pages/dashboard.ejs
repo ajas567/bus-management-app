@@ -1,0 +1,97 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<main class="flex-1 p-6 md:p-8 overflow-y-auto bg-slate-50">
+  <h2 class="text-2xl font-bold text-slate-800 mb-6">Dashboard Overview</h2>
+
+  <!-- Stat Cards Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Stat Card: Total Students -->
+    <div
+      class="group bg-white p-6 rounded-lg shadow-sm flex flex-col items-center justify-center text-center transition-all duration-300 hover:bg-blue-800 hover:-translate-y-2 cursor-pointer"
+    >
+      <i
+        data-lucide="graduation-cap"
+        class="h-12 w-12 text-blue-800 mb-4 transition-colors duration-300 group-hover:text-white"
+      ></i>
+      <p
+        class="text-lg font-semibold text-slate-700 transition-colors duration-300 group-hover:text-white"
+      >
+        Total Students
+      </p>
+      <p
+        class="text-4xl font-bold text-slate-900 mt-2 transition-colors duration-300 group-hover:text-white"
+      >
+        <%= stats.students %>
+      </p>
+    </div>
+
+    <!-- Stat Card: Buses in Service -->
+    <div
+      class="group bg-white p-6 rounded-lg shadow-sm flex flex-col items-center justify-center text-center transition-all duration-300 hover:bg-blue-800 hover:-translate-y-2 cursor-pointer"
+    >
+      <i
+        data-lucide="bus"
+        class="h-12 w-12 text-blue-800 mb-4 transition-colors duration-300 group-hover:text-white"
+      ></i>
+      <p
+        class="text-lg font-semibold text-slate-700 transition-colors duration-300 group-hover:text-white"
+      >
+        Buses in Service
+      </p>
+      <p
+        class="text-4xl font-bold text-slate-900 mt-2 transition-colors duration-300 group-hover:text-white"
+      >
+        <%= stats.buses %>
+      </p>
+    </div>
+
+    <!-- Stat Card: Payments Pending -->
+    <div
+      class="group bg-white p-6 rounded-lg shadow-sm flex flex-col items-center justify-center text-center transition-all duration-300 hover:bg-blue-800 hover:-translate-y-2 cursor-pointer"
+    >
+      <i
+        data-lucide="dollar-sign"
+        class="h-12 w-12 text-blue-800 mb-4 transition-colors duration-300 group-hover:text-white"
+      ></i>
+      <p
+        class="text-lg font-semibold text-slate-700 transition-colors duration-300 group-hover:text-white"
+      >
+        Payments Pending
+      </p>
+      <p
+        class="text-4xl font-bold text-slate-900 mt-2 transition-colors duration-300 group-hover:text-white"
+      >
+        <%= stats.pending %>
+      </p>
+    </div>
+  </div>
+
+  <!-- Coming Soon Notification -->
+  <div
+    class="mt-8 bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded-lg shadow-sm"
+    role="alert"
+  >
+    <div class="flex items-center">
+      <i data-lucide="bell-ring" class="h-6 w-6 mr-3"></i>
+      <div>
+        <p class="font-bold">New Feature Announcement</p>
+        <p class="text-sm">Student notification features are coming soon!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Map Placeholder -->
+  <div
+    class="mt-8 bg-gray-200 border border-gray-300 rounded-lg p-8 h-80 flex items-center justify-center shadow-sm"
+  >
+    <div class="text-center text-gray-500">
+      <i data-lucide="wrench" class="h-12 w-12 mx-auto mb-4"></i>
+      <h3 class="text-xl font-semibold">Live Bus Tracking</h3>
+      <p class="mt-1">
+        This feature is currently under maintenance. Please check back later.
+      </p>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

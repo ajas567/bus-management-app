@@ -1,0 +1,177 @@
+<%- include('../partials/header') %> <%- include('../partials/sidebar') %>
+
+<!-- Main Content Area -->
+<main class="flex-1 p-6 md:p-8 overflow-y-auto">
+  <% // Determine the state for the archive button based on current payments
+  const hasPending = payments.some(p => p.status === 'Pending' || p.status ===
+  'Pending Approval'); const hasPayments = payments.length > 0; let archiveTitle
+  = 'Archive all payments for this semester'; if (hasPending) { archiveTitle =
+  'Clear all pending payments to enable archiving'; } else if (!hasPayments) {
+  archiveTitle = 'No payments to archive'; } %> <%-
+  include('../partials/_page-header', { title: 'Payments Management',
+  showArchive: true, archiveDisabled: hasPending || !hasPayments, archiveTitle:
+  archiveTitle }) %>
+
+  <div class="bg-white p-6 rounded-xl shadow-md">
+    <!-- Filters and Search Bar -->
+    <div
+      class="flex flex-col md:flex-row justify-between items-center mb-4 gap-4"
+    >
+      <!-- Status Filter Buttons -->
+      <div class="flex space-x-2">
+        <button
+          class="payment-filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-blue-500 text-white"
+          data-status="All"
+        >
+          All
+        </button>
+        <button
+          class="payment-filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-700"
+          data-status="Paid"
+        >
+          Paid
+        </button>
+        <button
+          class="payment-filter-btn px-4 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-700"
+          data-status="Pending Approval"
+        >
+          Pending Approval
+        </button>
+      </div>
+      <!-- Search Input -->
+      <input
+        type="text"
+        id="data-search"
+        placeholder="Search by student name..."
+        class="w-full md:w-1/3 p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+      />
+    </div>
+
+    <!-- Payments Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left" id="data-table">
+        <thead class="bg-gray-50 border-b">
+          <tr>
+            <th class="p-3 text-sm font-semibold tracking-wide">
+              Transaction ID
+            </th>
+            <th
+              class="p-3 text-sm font-semibold tracking-wide"
+              data-search-column
+            >
+              Student Name
+            </th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Amount</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">
+              Transaction Date
+            </th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Status</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Proof</th>
+            <th class="p-3 text-sm font-semibold tracking-wide">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <% payments.forEach(payment => { %>
+          <tr
+            class="hover:bg-gray-50 payment-row"
+            data-status="<%= payment.status %>"
+          >
+            <td class="p-3 text-sm text-gray-700"><%= payment.payment_id %></td>
+            <td class="p-3 text-sm text-gray-700 font-medium student-name">
+              <%= payment.student_name || 'N/A' %>
+            </td>
+            <td class="p-3 text-sm text-gray-700">
+              ₹<%= parseFloat(payment.amount).toFixed(2) %>
+            </td>
+            <td class="p-3 text-sm text-gray-700">
+              <%= new Date(payment.date).toLocaleDateString() %>
+            </td>
+            <td class="p-3 text-sm">
+              <span
+                class="px-2 py-1 font-semibold leading-tight rounded-full text-xs <%= payment.status === 'Paid' ? 'bg-green-100 text-green-800' : '' %> <%= payment.status === 'Pending' ? 'bg-yellow-100 text-yellow-800' : '' %> <%= payment.status === 'Pending Approval' ? 'bg-blue-100 text-blue-800' : '' %>"
+              >
+                <%= payment.status %>
+              </span>
+            </td>
+            <td class="p-3 text-sm">
+              <% if (payment.payment_proof_url) { %>
+              <div class="flex items-center gap-4">
+                <button
+                  data-proof-url="/<%= payment.payment_proof_url %>"
+                  class="view-proof-btn text-blue-500 hover:underline text-xs font-semibold"
+                >
+                  View
+                </button>
+                <a
+                  href="/<%= payment.payment_proof_url %>"
+                  download
+                  class="text-green-600 hover:underline text-xs font-semibold"
+                  >Download</a
+                >
+              </div>
+              <% } else { %> N/A <% } %>
+            </td>
+            <td class="p-3 text-sm">
+              <div class="flex items-center gap-4">
+                <% if (payment.status === 'Pending Approval') { %>
+                <form
+                  action="/admin/payments/approve/<%= payment.payment_id %>"
+                  method="POST"
+                >
+                  <button
+                    type="submit"
+                    class="text-green-600 hover:underline text-xs font-semibold"
+                  >
+                    Approve
+                  </button>
+                </form>
+                <% } %>
+                <a
+                  href="/payments/edit/<%= payment.payment_id %>"
+                  class="text-blue-500 hover:underline text-xs font-semibold"
+                  >Edit</a
+                >
+                <form
+                  action="/payments/delete/<%= payment.payment_id %>"
+                  method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete this payment?');"
+                >
+                  <button
+                    type="submit"
+                    class="text-red-500 hover:underline text-xs font-semibold"
+                  >
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- Image Modal for Payment Proof -->
+<div
+  id="image-modal"
+  class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden items-center justify-center p-4"
+>
+  <div class="bg-white p-2 rounded-lg shadow-xl max-w-3xl max-h-full relative">
+    <button
+      id="close-modal"
+      class="absolute -top-4 -right-4 bg-red-500 text-white rounded-full h-8 w-8 flex items-center justify-center text-lg font-bold"
+    >
+      &times;
+    </button>
+    <img
+      id="modal-image"
+      src=""
+      alt="Payment Proof"
+      class="max-w-full max-h-[80vh] rounded"
+    />
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
