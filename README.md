@@ -70,7 +70,7 @@ A comprehensive web application for managing college bus transportation, built w
    mysql -u root -p < database_schema.sql
    ```
 
-   (Ensure `database_schema.sql` contains your table definitions)
+   The file `database_schema.sql` is included in this repository and contains all required table definitions.
 
 5. **Start the server**
    ```bash
@@ -134,13 +134,18 @@ NODE_ENV        # Environment (development/production)
 The application uses the following main tables:
 
 - **User** — Stores user accounts (admin, student, driver)
-- **Student** — Student information
-- **Driver** — Driver information
-- **Bus** — Bus details and assignments
-- **Route** — Bus routes and stops
-- **Stops** — Individual stops on routes
-- **Payment** — Payment records for students
+- **Student** — Student information and route/bus assignments
+- **Driver** — Driver details and license information
+- **Bus** — Bus assignments, capacity, route, and driver links
+- **Route** — Route start/end points, timing, and distance
+- **Stops** — Stops for each route
+- **Payment** — Student payment records and proof links
+- **PaymentArchive** — Archived payment history
+- **complaint** — Student complaint records
+- **emergencyreport** — Driver emergency reports
 - **ActionLog** — Audit log of admin actions
+
+The included `database_schema.sql` file creates all of these tables with the required columns and foreign keys.
 
 ## 🔐 Security Features
 
